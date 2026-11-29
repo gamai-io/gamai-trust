@@ -11,7 +11,7 @@ requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{name = "Renato Šuster", email = "renato@gamatrade.ba"}]
-dependencies = []
+dependencies = ["proofgate-runtime>=0.3.1"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Operating System :: OS Independent",
