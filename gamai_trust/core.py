@@ -38,7 +38,15 @@ def _load(name: str, relative: str):
     return module
 
 
-proofgate = _load("gamai_proofgate", "proofgate/proofgate.py")
+# The canonical implementation lives in `proofgate-runtime`; this package used to vendor a copy of it, and
+# the two had already drifted by one line (audit, 2026-11-29). Prefer the published package, and keep the
+# vendored file only as a fallback for a bare checkout.
+try:
+    from proofgate_runtime import claims as proofgate  # type: ignore[no-redef]
+    PROOFGATE_SOURCE = "proofgate-runtime"
+except ImportError:  # pragma: no cover - a checkout without the dependency
+    proofgate = _load("gamai_proofgate", "proofgate/proofgate.py")
+    PROOFGATE_SOURCE = "vendored (deprecated; pip install proofgate-runtime)"
 immunity = _load("gamai_immunity", "agent-immunity/immunity.py")
 crossnode = _load("gamai_crossnode", "crossnode-bench/crossnode.py")
 

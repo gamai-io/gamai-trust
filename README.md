@@ -36,6 +36,12 @@ No network. No API keys. No model required.
 
 > **Start here if you are new:** [`gama-mandate`](https://pypi.org/project/gama-mandate/) — sign a business commitment, execute it once, prove it offline.
 
+## It depends on `proofgate-runtime`
+
+This package used to vendor a copy of the proofgate gate and the copy had already drifted by one line. Since
+0.4.0 it imports `proofgate_runtime.claims` (declared in `dependencies`); the vendored file is only a
+fallback for a bare checkout and `gamai_trust.core.PROOFGATE_SOURCE` reports which one is in use.
+
 ## Install
 
 ```bash
