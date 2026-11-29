@@ -24,7 +24,7 @@
 
 # gamAI Trust Layer
 
-> **ProofGate Runtime v0.1:** the installable core (claims, receipts, lite guard, MCP) is now [`proofgate-runtime`](https://github.com/gamai-io/proofgate-runtime). This repo remains the broader trust layer.
+> **ProofGate Runtime v0.3:** the installable core (claims, receipts, lite guard, MCP) is now [`proofgate-runtime`](https://github.com/gamai-io/proofgate-runtime). This repo remains the broader trust layer.
 
 **Three checks that make an agent's "done" mean something:**
 

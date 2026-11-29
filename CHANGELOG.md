@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 — 2026-11-29
+
+- Documentation only: the README announced `ProofGate Runtime v0.1` while the dependency is `>=0.3.1` and the
+  published core is 0.3.3. The header now says v0.3. No code change.
+
 ## 0.4.0 — 2026-11-29
 
 - **The vendored proofgate is now the fallback, not the source.** `gamai_trust` imports
@@ -9,4 +14,3 @@
   which is the drift the audit found.
 - A parity test checks that the dependency and the vendored copy return the same verdict on the same claims,
   and that a report from the dependency verifies.
-
