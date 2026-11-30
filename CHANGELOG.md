@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.2 — 2026-12-01 (documentation)
+
+- The README's crossnode paragraph now names the artefacts (`crossnode-bench` `dataset/`, DOI 10.5281/zenodo.24679596),
+  so the measured number on the page has a source. Documentation only.
+
 ## 0.4.1 — 2026-11-29
 
 - Documentation only: the README announced `ProofGate Runtime v0.1` while the dependency is `>=0.3.1` and the
