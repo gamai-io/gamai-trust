@@ -161,7 +161,7 @@ run still looks clean.
 
 ## Related repos
 
-- `gamai-io/sigil` — signed trust profile for agent runs.
+- `gamai-io/sigil-profile` — signed trust profile for agent runs.
 - `gamai-io/crossnode-bench` — standalone false-success benchmark.
 - `gamai-io/gamai-guard` — multilingual injection cascade.
 
