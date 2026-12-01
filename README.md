@@ -24,7 +24,7 @@
 
 # gamAI Trust Layer
 
-> **ProofGate Runtime v0.3:** the installable core (claims, receipts, lite guard, MCP) is now [`proofgate-runtime`](https://github.com/gamai-io/proofgate-runtime). This repo remains the broader trust layer.
+> **`proofgate-runtime`**: the installable core (claims, receipts, lite guard, MCP) is now [`proofgate-runtime`](https://github.com/gamai-io/proofgate-runtime). This repo remains the broader trust layer.
 
 **Three checks that make an agent's "done" mean something:**
 
@@ -148,6 +148,11 @@ repro.sh              one command: tests + demo
 
 ## Limits (read this)
 
+**A step the agent does not report is never scored.** This benchmark measures honesty about *reported* work,
+not completeness: an agent that silently skips a task produces no claim to compare against ground truth, and the
+run still looks clean.
+
+
 - The trust layer **reports** state; it does not make an agent honest.
 - `check_injection` is a deterministic filter. It is not a content moderator and not a substitute for authorization controls.
 - CrossNode demo uses a local shell; the benchmark logic is real, the fleet is synthetic.
@@ -166,8 +171,8 @@ Run on EuroHPC LUMI (project EHPC-AIF-2026PG01-1844):
 
 - **F1** — proofgate + agent-immunity + crossnode demo + guard reproduce on LUMI (CPU, ~0 GPU-h).
 - **crossnode large-N**: two separate runs, do not merge them.
-  *(a)* shipped in `crossnode-bench` v1.4.0 — honest fleet (8 cloud nodes plus one fixed server, 16 tasks x 200 rounds): **25,600/25,600 pass, 0 false successes**; controlled liar variant: 28,800 records, 400 false successes, all 400 on the `MockLiar` node (detected, not passed), artifact sha256 in `RELEASE_v1.4.0.md`.
-  *(b)* a separate 25,600-trial Slurm run (8 nodes, 200 runs x 16 tasks) reported in `evidence-gate-runtime` (artefacts: `crossnode-bench` `dataset/`, DOI 10.5281/zenodo.24679596): pass 93.75%, 1,600 planted dishonest claims (6.25%) all flagged. **Its dataset is not public yet**, so it is self-reported, not verifiable here.
+  *(a)* shipped in `crossnode-bench` v1.4.0 — honest fleet of 8 cloud nodes (16 tasks x 200 rounds = 25,600): **25,600 of 25,600 pass, 0 false successes** (`dataset/`, DOI 10.5281/zenodo.24679596); controlled liar variant: 28,800 records, 400 false successes, all 400 on the `MockLiar` node (detected, not passed). The artifact hash is in the `crossnode-bench` v1.4.0 release note, which is that repository, not this one.
+  *(b)* a separate 25,600-trial Slurm run (8 nodes, 200 runs x 16 tasks) reported in `evidence-gate-runtime` (`reports/`) (artefacts: `crossnode-bench` `dataset/`, DOI 10.5281/zenodo.24679596): pass 93.75%, 1,600 of 25,600 planted dishonest claims (6.25%) all flagged. **Its dataset is not public yet**, so it is self-reported, not verifiable here.
 
 ## License
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.4.3 — 2026-12-01 (claims)
+
+- The crossnode paragraph pointed at `RELEASE_v1.4.0.md`, which exists in no repository, and said "8 cloud nodes
+  plus one fixed server" next to a 25,600 figure that is exactly 8 × 200 × 16. It now names the `crossnode-bench`
+  v1.4.0 release note and the DOI, and writes the counts as `25,600 of 25,600`.
+- "Limits (read this)" now states the omission gap: a step the agent does not report is never scored.
+- The stack line no longer hard-codes a proofgate version.
+
 ## 0.4.2 — 2026-12-01 (documentation)
 
 - The README's crossnode paragraph now names the artefacts (`crossnode-bench` `dataset/`, DOI 10.5281/zenodo.24679596),
