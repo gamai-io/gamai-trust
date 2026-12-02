@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gamai-trust"
-version = "0.4.3"
+version = "0.4.4"
 description = "Evidence-bound trust layer for agents: verify claims, remember refusals, score false success."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -22,6 +22,10 @@ classifiers = [
 Homepage = "https://github.com/gamai-io/gamai-trust"
 Repository = "https://github.com/gamai-io/gamai-trust"
 Issues = "https://github.com/gamai-io/gamai-trust/issues"
+
+Writing = "https://dev.to/renatoschustdot"
+X = "https://x.com/gamai_io"
+Site = "https://gamai.io"
 
 [project.scripts]
 gamai-trust = "gamai_trust.cli:main"

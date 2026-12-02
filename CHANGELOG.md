@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.4 — 2026-12-03
+
+- Metadata only: PyPI project links now include the writing (dev.to), X and the site.
+  No code change; numbers identical to 0.4.3. Published through the API-token workflow, so this
+  version carries no PEP 740 attestation; 0.4.3 remains the attested build.
+
 ## 0.4.3 — 2026-12-01 (claims)
 
 - The crossnode paragraph pointed at `RELEASE_v1.4.0.md`, which exists in no repository, and said "8 cloud nodes
