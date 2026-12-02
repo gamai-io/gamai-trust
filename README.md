@@ -177,3 +177,12 @@ Run on EuroHPC LUMI (project EHPC-AIF-2026PG01-1844):
 ## License
 
 Apache-2.0.
+
+## Agent skills that drive this
+
+Ten MIT-licensed skills for agents with a shell, browser or desktop (deterministic GUI control, CDP, sandboxing,
+lab automation, and the meta-skills that keep an agent organised):
+[renatoschust-dot/gamai-skills](https://github.com/renatoschust-dot/gamai-skills)
+
+They are how the agent side of this stack is operated in practice; the receipts and the mandate are what it
+produces.
