@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.5 — 2026-12-03
+
+- **Attested gate in `verify_claims`.** With `GAMA_TRUST_EVIDENCE_KEY` set, a claim is evaluated only if it
+  carries a valid HMAC-SHA256 attestation from `GAMA_TRUST_EVIDENCE_SOURCE`; an unattested claim, a forged
+  `observed` value or a claim from another source is `unverified` instead of `confirmed`. Off by default, so
+  existing integrations do not change behaviour silently.
+- Depends on `proofgate-runtime>=0.3.14` for the `rc_zero` boolean fix.
 ## 0.4.4 — 2026-12-03
 
 - Metadata only: PyPI project links now include the writing (dev.to), X and the site.

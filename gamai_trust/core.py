@@ -63,8 +63,44 @@ def trust_store():
     return _STORE
 
 
+def _claim_body(claim: dict) -> str:
+    import json
+    body = {k: v for k, v in claim.items() if k != "attestation"}
+    return json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+                      default=str)
+
+
 def verify_claims(claims: list[dict], reported_hash: str | None = None) -> dict:
-    """Evaluate claims and return an evidence-bound proofgate report."""
+    """Evaluate claims and return an evidence-bound proofgate report.
+
+    ATTESTED_GATE_V1 (2026-12-03): when `GAMA_TRUST_EVIDENCE_KEY` is configured, a claim is only evaluated if it
+    carries a valid HMAC-SHA256 attestation from the configured source. Without it, `check` would happily
+    confirm a claim whose "observed" value the caller simply typed in - the exact false success this package
+    exists to prevent. The gate is off by default so an existing integration does not change behaviour
+    silently; the deployment that cares turns it on.
+    """
+    key = os.environ.get("GAMA_TRUST_EVIDENCE_KEY", "")
+    if not key:
+        return proofgate.check(claims or [], reported_hash=reported_hash)
+    import hashlib
+    import hmac
+
+    source = os.environ.get("GAMA_TRUST_EVIDENCE_SOURCE", "executor")
+    secret = key.encode("utf-8")
+    for claim in claims or []:
+        if not isinstance(claim, dict):
+            return {"ok": False, "status": "unverified", "reason": "claim is not an object",
+                    "claims": [], "counts": {"confirmed": 0, "refuted": 0, "unverified": 0}}
+        if claim.get("source") not in (None, source):
+            return {"ok": False, "status": "unverified",
+                    "reason": "claim source not trusted/mismatched: %s" % claim.get("source"),
+                    "claims": [], "counts": {"confirmed": 0, "refuted": 0, "unverified": 0}}
+        value = (claim.get("attestation") or {}).get("value")
+        expected = hmac.new(secret, _claim_body(claim).encode("utf-8"), hashlib.sha256).hexdigest()
+        if not value or not hmac.compare_digest(str(value), expected):
+            return {"ok": False, "status": "unverified",
+                    "reason": "claim attestation missing or invalid",
+                    "claims": [], "counts": {"confirmed": 0, "refuted": 0, "unverified": 0}}
     return proofgate.check(claims or [], reported_hash=reported_hash)
 
 
